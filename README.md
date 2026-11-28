@@ -20,3 +20,11 @@ Do **not** invent a second knowledge layout or fork the private `talktoben-knowl
 ## UI
 
 [`talktoben.ai`](https://github.com/bensbuilds/talktoben.ai) hand-maintains TypeScript types that must stay aligned with this contract (`lib/profile.ts`, chat client types).
+
+## Local stack
+
+See [`docs/local-dev.md`](docs/local-dev.md) for running the API + UI against a private knowledge checkout.
+
+## Architecture
+
+See [`docs/architecture.md`](docs/architecture.md) for the repo map and deploy shape.
