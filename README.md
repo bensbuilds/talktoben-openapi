@@ -1,0 +1,22 @@
+# TalkToBen OpenAPI contract
+
+Single source of truth for the TalkToBen HTTP API.
+
+Implementations:
+
+- [`talktoben-api-go`](https://github.com/bensbuilds/talktoben-api-go) (reference)
+- [`talktoben-api-python`](https://github.com/bensbuilds/talktoben-api-python)
+
+Each API repo keeps a **vendored copy** of [`openapi.yaml`](openapi.yaml) for local builds and offline work. CI on those repos **fails if the copy drifts** from this file on `main`.
+
+## Change process
+
+1. Edit `openapi.yaml` here (PR to this repo).
+2. Copy the updated file into both API repos (or open PRs that bump the vendored copy).
+3. Implement behavior in Go first, then Python.
+
+Do **not** invent a second knowledge layout or fork the private `talktoben-knowledge` store per language.
+
+## UI
+
+[`talktoben.ai`](https://github.com/bensbuilds/talktoben.ai) hand-maintains TypeScript types that must stay aligned with this contract (`lib/profile.ts`, chat client types).

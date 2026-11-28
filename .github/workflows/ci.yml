@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: OpenAPI present
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require openapi.yaml
+        run: |
+          test -f openapi.yaml
+          # Basic shape checks without extra tooling
+          grep -q '^openapi:' openapi.yaml
+          grep -q '/api/chat' openapi.yaml
+          grep -q '/api/profile' openapi.yaml
