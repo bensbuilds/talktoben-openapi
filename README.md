@@ -23,12 +23,16 @@ Do **not** invent a second knowledge layout or fork the private `talktoben-knowl
 
 ## Architecture
 
-See [`docs/architecture.md`](docs/architecture.md) (Mermaid diagram + where screenshots live).
+See [`docs/architecture.md`](docs/architecture.md) (Mermaid diagram, repo map, deploy shape, and where screenshots live).
 
 ## Local stack
 
 See [`docs/local-dev.md`](docs/local-dev.md) for running the API + UI against a private knowledge checkout.
 
-## Architecture
+## Public URLs
 
-See [`docs/architecture.md`](docs/architecture.md) for the repo map and deploy shape.
+| Surface | URL |
+| --- | --- |
+| Chat UI | `https://talktoben.ai` |
+| Embed | `https://talktoben.ai/embed` |
+| Go API | `https://api.talktoben.ai` |
