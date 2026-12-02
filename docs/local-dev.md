@@ -32,7 +32,7 @@ uv run uvicorn app.main:app --reload --port 8080
 ## 2. UI
 
 ```powershell
-cd C:\Repos\talktoben.ai   # or talktoben.ai-public if not renamed yet
+cd C:\Repos\talktoben.ai-public   # GitHub repo: talktoben.ai
 $env:NEXT_PUBLIC_API_BASE_URL = "http://localhost:8080"
 pnpm install
 pnpm dev
