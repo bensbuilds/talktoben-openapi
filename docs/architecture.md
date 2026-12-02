@@ -15,11 +15,11 @@ flowchart LR
   ui -->|GET /api/profile<br/>server-side| goApi
   visitor -->|POST /api/chat SSE| goApi
   visitor -.->|optional swap| pyApi
-  goApi --> s3
-  pyApi --> s3
+  goApi -->|reads content, polls manifest.json| s3
+  pyApi -->|reads content, polls manifest.json| s3
   goApi --> openai
   pyApi --> openai
-  knowledge -->|Actions sync| s3
+  knowledge -->|Actions sync, manifest.json last| s3
   contract -.->|vendored + CI drift check| goApi
   contract -.->|vendored + CI drift check| pyApi
 ```
