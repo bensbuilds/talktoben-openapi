@@ -17,3 +17,11 @@ jobs:
           grep -q '^openapi:' openapi.yaml
           grep -q '/api/chat' openapi.yaml
           grep -q '/api/profile' openapi.yaml
+  lint:
+    name: OpenAPI lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # Warnings are printed but only errors fail the job.
+      - name: Lint openapi.yaml with Redocly
+        run: npx --yes @redocly/cli@2.11.0 lint openapi.yaml

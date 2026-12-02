@@ -1,0 +1,7 @@
+extends:
+  - recommended
+
+rules:
+  # The TalkToBen API is public: no operation requires auth. Re-enable this
+  # rule and add `security` to the spec if that ever changes.
+  security-defined: off
