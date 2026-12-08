@@ -14,7 +14,7 @@ The contract file is the source of truth for routes. The docs around it have to 
 
 Update these in the same change when hosts, routes, or the local run path change. Follow `portfolio-docs` for the cross-repo map.
 
-- `README.md` public URL table lists `talktoben.ai`, `python.talktoben.ai`, `/embed`, `api.talktoben.ai`, and `api.python.talktoben.ai`.
+- `README.md` public URL table lists `talktoben.ai`, `python.talktoben.ai`, `/embed`, `api.talktoben.ai`, `api.python.talktoben.ai`, and `docs.talktoben.ai`.
 - `docs/architecture.md` shows both hosts. Profile fetch is server-side to the API for that host. The browser calls `POST /api/chat` (SSE) and `POST /api/ask-ben` on that same API. Both APIs poll `manifest.json`. Express `ta-*.ecs.us-east-2.on.aws` hostnames are rollback fallbacks, listed after the custom domains.
 - `docs/local-dev.md` starts the UI from `C:\Repos\talktoben.ai-public`. That GitHub repo is `talktoben.ai`. `C:\Repos\talktoben.ai` is the archived monorepo.
 

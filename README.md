@@ -29,6 +29,12 @@ See [`docs/architecture.md`](docs/architecture.md) (Mermaid diagram, repo map, d
 
 See [`docs/local-dev.md`](docs/local-dev.md) for running the API + UI against a private knowledge checkout.
 
+## API reference
+
+[`site/index.html`](site/index.html) is the static page at `https://docs.talktoben.ai`. It loads `openapi.yaml` from this repo’s `main` branch, so a contract-only change does not need a site deploy. Test Request calls the selected server from that hostname.
+
+`talktoben-infra` owns the private bucket, CloudFront distribution, certificate, and DNS. After that apply, this repo needs GitHub Actions variables `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, and `AWS_REGION` (`us-east-2`). A push to `main` that changes `site/` publishes the page.
+
 ## Public URLs
 
 | Surface | URL |
@@ -38,3 +44,4 @@ See [`docs/local-dev.md`](docs/local-dev.md) for running the API + UI against a 
 | Embed | `https://talktoben.ai/embed` |
 | Go API | `https://api.talktoben.ai` |
 | Python API | `https://api.python.talktoben.ai` |
+| API reference | `https://docs.talktoben.ai` |
