@@ -35,12 +35,15 @@ flowchart LR
 
 Go remains the **default** API (`NEXT_PUBLIC_API_BASE_URL` on `talktoben.ai`). `python.talktoben.ai` is the same Next.js image wired to the Python API (`NEXT_PUBLIC_PYTHON_API_BASE_URL`). Both APIs share this OpenAPI contract and the S3 knowledge layout.
 
+`https://docs.talktoben.ai` is a static Scalar page in [`site/`](../site/). It fetches this file from `main` and sends Test Request calls straight to the selected server. Both APIs allow that exact origin.
+
 | Surface | Public URL |
 | --- | --- |
 | UI (Go) | `https://talktoben.ai` |
 | UI (Python) | `https://python.talktoben.ai` |
 | Go API | `https://api.talktoben.ai` |
 | Python API | `https://api.python.talktoben.ai` |
+| API reference | `https://docs.talktoben.ai` |
 
 Express hostnames are rollback fallbacks:
 

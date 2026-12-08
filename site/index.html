@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TalkToBen API reference</title>
+    <meta
+      name="description"
+      content="Read-only API reference for the TalkToBen OpenAPI contract. Test Request calls the selected server."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css"
+    />
+    <style>
+      :root {
+        --scalar-font: "Geist", "Geist Variable", system-ui, sans-serif;
+        --scalar-font-code: ui-monospace, "Cascadia Code", monospace;
+        --scalar-color-accent: #2f6280;
+        --scalar-background-1: #ffffff;
+        --scalar-background-2: #f4f7f9;
+        --scalar-background-3: #e7eef3;
+        --scalar-color-1: #1e242b;
+        --scalar-color-2: #4c5864;
+        --scalar-color-3: #6b7780;
+        --scalar-border-color: #d5dee6;
+        --scalar-button-1: #2f6280;
+        --scalar-button-1-color: #eef2f5;
+        --scalar-button-1-hover: #274f68;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #fff;
+        color: #1e242b;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        font-family: "Geist", "Geist Variable", system-ui, sans-serif;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 14px 28px;
+        border-bottom: 1px solid #d5dee6;
+        background: #fff;
+      }
+
+      header .mark {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      header .mark span {
+        color: #2f6280;
+      }
+
+      header p {
+        margin: 3px 0 0;
+        color: #4c5864;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      header a {
+        color: #2f6280;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      header a:hover {
+        text-decoration: underline;
+      }
+
+      #ref {
+        flex: 1;
+        min-height: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="mark"><span>TalkToBen</span> API reference</p>
+        <p>Renders openapi.yaml from main. Test Request calls the selected server.</p>
+      </div>
+      <a href="https://github.com/bensbuilds/talktoben-openapi">talktoben-openapi</a>
+    </header>
+    <div id="ref"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.87.0"></script>
+    <script>
+      Scalar.createApiReference("#ref", {
+        url: "https://raw.githubusercontent.com/bensbuilds/talktoben-openapi/main/openapi.yaml",
+        agent: { disabled: true },
+        showDeveloperTools: "never",
+        hideClientButton: true,
+      });
+    </script>
+  </body>
+</html>
