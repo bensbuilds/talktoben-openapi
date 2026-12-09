@@ -35,6 +35,8 @@ flowchart LR
 
 Go remains the **default** API (`NEXT_PUBLIC_API_BASE_URL` on `talktoben.ai`). `python.talktoben.ai` is the same Next.js image wired to the Python API (`NEXT_PUBLIC_PYTHON_API_BASE_URL`). Both APIs share this OpenAPI contract and the S3 knowledge layout.
 
+Both APIs also share a DynamoDB counter, `talktoben-rate-limit`, keyed by client address, route, and window. Chat allows 10 requests per minute and 30 per five minutes. Ask Ben allows 3 per hour. A regional WAF web ACL on the Express ALB sheds floods before a task sees them (10 chat requests per minute, 30 per five minutes, and 10 Ask Ben requests per 10 minutes). An empty `RATE_LIMIT_TABLE` uses an in-process counter for local runs. A counter outage lets chat continue and refuses Ask Ben. Set a monthly hard limit on the OpenAI project as well. Terraform does not manage that cap.
+
 `https://docs.talktoben.ai` is a static Scalar page in [`site/`](../site/). It fetches this file from `main` and sends Test Request calls straight to the selected server. Both APIs allow that exact origin.
 
 | Surface | Public URL |
