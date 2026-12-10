@@ -38,7 +38,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and [http://localhost:3000/?for=example](http://localhost:3000/?for=example).
+Open [http://localhost:3000](http://localhost:3000), [http://localhost:3000/?for=example](http://localhost:3000/?for=example), and [http://localhost:3000/roles](http://localhost:3000/roles). `/roles` posts a public job URL to `POST /api/role-overlays` and then opens `/?for=` for the saved overlay.
 
 ## Chat (PowerShell tip)
 
@@ -48,6 +48,14 @@ Avoid UTF-8 BOM on the JSON body:
 $path = "$env:TEMP\ttb-chat.json"
 [System.IO.File]::WriteAllText($path, '{"messages":[{"role":"user","content":"What have you built recently?"}]}')
 curl.exe -N -X POST http://localhost:8080/api/chat -H "Content-Type: application/json" --data-binary "@$path"
+```
+
+Role overlay (same BOM tip):
+
+```powershell
+$path = "$env:TEMP\ttb-role.json"
+[System.IO.File]::WriteAllText($path, '{"url":"https://example.com/jobs/1"}')
+curl.exe -N -X POST http://localhost:8080/api/role-overlays -H "Content-Type: application/json" --data-binary "@$path"
 ```
 
 ## Architecture (laptop)
