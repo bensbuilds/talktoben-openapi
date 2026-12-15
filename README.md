@@ -33,7 +33,7 @@ See [`docs/local-dev.md`](docs/local-dev.md) for running the API + UI against a 
 
 [`site/index.html`](site/index.html) is the static page at `https://docs.talktoben.ai`. It loads `openapi.yaml` from this repo’s `main` branch, so a contract-only change does not need a site deploy. Test Request calls the selected server from that hostname.
 
-`talktoben-infra` owns the private bucket, CloudFront distribution, certificate, and DNS. After that apply, this repo needs GitHub Actions variables `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, and `AWS_REGION` (`us-east-2`). A push to `main` that changes `site/` publishes the page.
+`talktoben-infra` owns the private bucket, CloudFront distribution, certificate, and DNS. GitHub Actions variables `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, and `AWS_REGION` (`us-east-2`) are set. A push to `main` that changes `site/` publishes the page.
 
 ## Public URLs
 
