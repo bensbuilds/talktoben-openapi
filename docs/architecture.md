@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   visitor[Visitor browser]
-  ui[Next.js on ECS<br/>talktoben.ai or python.talktoben.ai]
+  ui[Next.js on ECS<br/>talktoben.ai]
   goApi[talktoben-api-go<br/>api.talktoben.ai]
   pyApi[talktoben-api-python<br/>api.python.talktoben.ai]
   contract[talktoben-openapi]
@@ -12,10 +12,10 @@ flowchart LR
   openai[OpenAI]
 
   visitor -->|HTTPS| ui
-  ui -->|GET /api/profile<br/>server-side, Go host| goApi
-  ui -->|GET /api/profile<br/>server-side, Python host| pyApi
+  ui -->|GET /api/profile<br/>server-side, Go| goApi
+  ui -->|GET /api/profile<br/>server-side, ?backend=python| pyApi
   visitor -->|POST /api/chat SSE<br/>POST /api/ask-ben| goApi
-  visitor -->|same routes<br/>on python.talktoben.ai| pyApi
+  visitor -->|same routes<br/>with ?backend=python| pyApi
   goApi -->|reads content, polls manifest.json| s3
   pyApi -->|reads content, polls manifest.json| s3
   goApi --> openai
@@ -33,7 +33,7 @@ flowchart LR
 | UI screenshots | [`talktoben.ai/docs/images/`](https://github.com/bensbuilds/talktoben.ai/tree/main/docs/images) | Product surface people open first |
 | Local run steps | [`local-dev.md`](local-dev.md) | Shared by all public repos |
 
-Go remains the **default** API (`NEXT_PUBLIC_API_BASE_URL` on `talktoben.ai`). `python.talktoben.ai` is the same Next.js image wired to the Python API (`NEXT_PUBLIC_PYTHON_API_BASE_URL`). Both APIs share this OpenAPI contract and the S3 knowledge layout.
+Go remains the **default** API (`NEXT_PUBLIC_API_BASE_URL` on `talktoben.ai`). `?backend=python` on `talktoben.ai` and `angular.talktoben.ai` calls the Python API (`NEXT_PUBLIC_PYTHON_API_BASE_URL`). Both APIs share this OpenAPI contract and the S3 knowledge layout.
 
 Both APIs also share a DynamoDB counter, `talktoben-rate-limit`, keyed by client address, route, and window. Chat allows 10 requests per minute and 30 per five minutes. Ask Ben allows 3 per hour. A regional WAF web ACL on the Express ALB sheds floods before a task sees them (10 chat requests per minute, 30 per five minutes, and 10 Ask Ben requests per 10 minutes). An empty `RATE_LIMIT_TABLE` uses an in-process counter for local runs. A counter outage lets chat continue and refuses Ask Ben. Set a monthly hard limit on the OpenAI project as well. Terraform does not manage that cap.
 
@@ -42,7 +42,7 @@ Both APIs also share a DynamoDB counter, `talktoben-rate-limit`, keyed by client
 | Surface | Public URL |
 | --- | --- |
 | UI (Go) | `https://talktoben.ai` |
-| UI (Python) | `https://python.talktoben.ai` |
+| UI (Python) | `https://talktoben.ai/?backend=python` |
 | Go API | `https://api.talktoben.ai` |
 | Python API | `https://api.python.talktoben.ai` |
 | API reference | `https://docs.talktoben.ai` |

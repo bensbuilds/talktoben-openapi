@@ -40,7 +40,7 @@ See [`docs/local-dev.md`](docs/local-dev.md) for running the API + UI against a 
 | Surface | URL |
 | --- | --- |
 | Chat UI (Go) | `https://talktoben.ai` |
-| Chat UI (Python) | `https://python.talktoben.ai` |
+| Chat UI (Python) | `https://talktoben.ai/?backend=python` |
 | Embed | `https://talktoben.ai/embed` |
 | Go API | `https://api.talktoben.ai` |
 | Python API | `https://api.python.talktoben.ai` |
